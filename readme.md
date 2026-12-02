@@ -1,56 +1,61 @@
+# 🔐 Auth API — Node.js + Express + Sequelize
 
-# Auth Para Cuando Starter
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white) ![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?logo=sequelize&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-Este proyecto es un ejemplo de autenticación usando sequelize como ORM y un esquema básico y sencillo como DB
+API REST de autenticación lista para escalar, desarrollada como proyecto de equipo en el bootcamp de **Academlo** (proyecto *Para Cuando*). Incluye registro, login con JWT, recuperación de contraseña por correo y el modelo de datos de una plataforma de solicitudes con pagos.
 
-Ya maneja handlers de error y otros utils para poder escalar de manera viable
+## ✨ Características
 
+- Registro e inicio de sesión con **Passport JWT** y contraseñas cifradas con **bcrypt**.
+- Recuperación de contraseña con token enviado por **Nodemailer**.
+- Validación de entradas con **Joi**.
+- Seguridad: **Helmet**, **CORS** y **express-rate-limit**.
+- Manejo centralizado de errores.
+- Migraciones, modelos y seeders con **Sequelize CLI** (usuarios, productos, solicitudes con fotos, documentos y pagos, clientes de Stripe).
+- Contenedor **Docker** + `docker-compose` para la base de datos.
 
-## Installation
+## 📡 Endpoints
 
-Para iniciar este proyecto solo asegurate de
+| Método | Ruta | Descripción |
+| :-- | :-- | :-- |
+| POST | `/api/v1/auth/sign-up` | Crear cuenta |
+| POST | `/api/v1/auth/login` | Iniciar sesión (devuelve JWT) |
+| POST | `/api/v1/auth/forget-password` | Enviar correo de recuperación |
+| POST | `/api/v1/auth/change-password/:token` | Cambiar contraseña con el token |
 
-Tener ___Node 18___
+## 🗂️ Estructura
 
-Se asume que se usa ___Postgres___ como motor de base de datos
-
-Tener las variables marcadas en el __.env.example__ seteadas en el  __.env__
-
-Si tienes dudas para que sirven las que son de __DATABASE_URI_ENV__, en el __notion Backend__ del proyecto existen explicaciones detalladas.
-
-Una vez hecho eso, corre
-
-```bash
-  npm install
+```text
+controllers/   lógica de cada endpoint
+services/      acceso a datos
+routes/        definición de rutas
+schemas/       validaciones Joi
+libs/          bcrypt, passport, nodemailer
+database/      config, migraciones, modelos y seeders
 ```
 
-Y seguido de 
+## 🚀 Cómo ejecutarlo
+
+Requisitos: **Node 18+** y **PostgreSQL**.
 
 ```bash
-  npm run start
+cp .env.example .env          # completa las variables
+npm install
+npx sequelize-cli db:migrate
+npx sequelize-cli db:seed:all
+npm run dev                   # o npm start
 ```
-o
+
+Con Docker (base de datos):
 
 ```bash
-  npm run dev
-```
-Dependiendo si el entorno es de desarrollo o no
-
-- - - -
-## Docker
-
-Por default, ya seteamos el Dockerfile y funciona
-
-
-Si correrás el proyecto con ___docker-compose___ solo encargate de setear las variables en el ___.env___ indicadas en el ___.env.example___
-
-Si se necesitas la ___base de datos___ que te damos de manera preterminada usando docker compose:
-
-Tienes que indicar las variables que esta necesita para setearte la DB que están en el ___.env.db.docker.example___ al ___.env.db.docker___
-
-Hecho eso, con el siguiente commando estaría listo:
-```bash
-  docker-compose up
+cp .env.db.docker.example .env.db.docker
+docker compose up -d
 ```
 
-Existe una explicación en el notion del proyecto que explica el ___Dockerfile___ y ___docker-compose.yml___
+---
+
+## 👤 Autor
+
+**Angel Herrera Zermeño** — Desarrollador de software
+[GitHub @AngelHerreraZe](https://github.com/AngelHerreraZe)
